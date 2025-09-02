@@ -1,0 +1,24 @@
+<div class="container">
+    <h5>Listado de personajes</h5>
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Fuerza</th>
+                <th>Imagen</th>
+                <th>Acciones</th>
+            </tr>
+        </thead> Angular 16+ - API Etapa 7 – Conexión con API externa y carga de imágenes (Angular 16+) <tbody>
+            <tr *ngFor="let personaje of datosListar; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ personaje.nombre }}</td>
+                <td>{{ personaje.fuerza }}</td>
+                <td> <img [src]="personaje.imagen" class="img-thumbnail" style="max-width: 60px;"> </td>
+                <td> <button class="btn btn-danger btn-sm me-2" (click)="eliminaDato(i)">Eliminar</button>
+                    <button class="btn btn-warning btn-sm" (click)="
+                        actualizaDato(personaje, i)">Actualizar</button> </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

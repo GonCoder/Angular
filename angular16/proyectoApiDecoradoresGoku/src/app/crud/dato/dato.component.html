@@ -1,0 +1,10 @@
+<div class="container-fluid py-3 px-4">
+    <h5>Agregar dato</h5>
+    <div class="row"> <input #nombre type="text" name="nombre" [value]="datoActualizar?.nombre || ''"
+            class="form-control mb-2" placeholder="Nombre"> <input #fuerza type="number" name="fuerza"
+            [value]="datoActualizar?.fuerza || ''" class="form-control mb-2" placeholder="Fuerza (opcional)">
+        <div> <button class="btn btn-primary" (click)="enviaDato(nombre.value, fuerza.valueAsNumber)"> Agregar </button>
+        </div> <!-- Mensaje de error si no se encuentra el personaje -->
+        <p class="text-danger mt-2" *ngIf="mensajeError"> {{ mensajeError }} </p>
+    </div>
+</div>

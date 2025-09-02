@@ -1,0 +1,18 @@
+<div class="container-fluid py-3 px-4">
+    <h5>Listar datos</h5>
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Fuerza</th>
+            </tr>
+        </thead>
+        <tbody> @for (dato of datosListar; track dato.nombre) { <tr>
+                <td>{{ $index + 1 }}</td>
+                <td>{{ dato.nombre }}</td>
+                <td><meter min="0" low="400" high="700" optimum="1000" max="1000"
+                        [value]="dato.fuerza"></meter>{{dato.fuerza}}</td>
+            </tr> } </tbody>
+    </table>
+</div>

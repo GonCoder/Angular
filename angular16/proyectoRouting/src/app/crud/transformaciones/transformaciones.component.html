@@ -1,0 +1,18 @@
+<div class="container mt-4" *ngIf="!cargando">
+    <h3>Transformaciones de {{ nombre }}</h3>
+    <div *ngIf="transformaciones.length > 0; else sinTransformaciones">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col" *ngFor="let trans of transformaciones">
+                <div class="card h-100"> <img [src]="trans.image" class="card-img-top img-thumbnail"
+                        alt="{{ trans.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ trans.name }}</h5>
+                    </div>
+                </div>
+            </div>
+        </div> <a [routerLink]="['/detalle', nombre]" class="btn btn-secondary mt-4">🔙 Volver al detalle</a>
+    </div> <ng-template #sinTransformaciones>
+        <p class="text-danger"> ❌ No se encontraron transformaciones.</p> <a [routerLink]="['/detalle', nombre]"
+            class="btn btn-secondary">Volver</a>
+    </ng-template>
+</div>

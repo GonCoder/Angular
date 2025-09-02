@@ -1,0 +1,10 @@
+<app-dato
+  (enviarDato)="recibirDato($event)"
+  [datoActualizar]="datoActualizar">
+</app-dato>
+
+<app-listado
+  [datos]="personajes"
+  (eliminarDato)="eliminarPorIndice($event)"
+  (actualizarDato)="actualizarDato($event.dato, $event.index)">
+</app-listado>

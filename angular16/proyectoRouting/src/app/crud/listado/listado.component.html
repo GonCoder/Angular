@@ -1,0 +1,35 @@
+<div class="container">
+    <h5>Listado de personajes</h5>
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Fuerza</th>
+                <th>Imagen</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let personaje of datos; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>
+                    <span *ngIf="auth.estaLogueado(); else soloTexto"> <a
+                            [routerLink]="['/detalle', personaje.nombre]">{{ personaje.nombre }}</a> </span>
+                    <ng-template #soloTexto> {{ personaje.nombre }} </ng-template>
+                </td>
+
+                <td><meter min="0" low="10000" high="500000" optimum="60000000" max="60000000"
+                        [value]="personaje.fuerza"></meter>{{personaje.fuerza}}</td>
+                <td>
+                    <img [src]="personaje.imagen" class="img-thumbnail" style="max-width: 60px;">
+                </td>
+                <td>
+                    <button class="btn btn-danger btn-sm me-2" (click)="emitirEliminacion(i)">Eliminar</button>
+                    <button class="btn btn-warning btn-sm"
+                        (click)="emitirActualizacion(personaje, i)">Actualizar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

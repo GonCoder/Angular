@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" routerLink="/">Inicio</a>
+        <ul class="navbar-nav ms-auto"> <!-- Si el usuario está logueado-->
+            <ng-container *ngIf="estaLogueado(); else noLogueado">
+                <li class="nav-item me-3">
+                    <span class="nav-link">👤{{ usuarioLogueado() }}</span>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" role="button" (click)="logout()">Cerrar sesión</a>
+                </li>
+            </ng-container>
+
+            <!-- Si NO está logueado-->
+            <ng-template #noLogueado>
+                <li class="nav-item me-3">
+                    <a routerLink="/registro" class="nav-link">Registro</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/login" class="nav-link">Login</a>
+                </li>
+
+            </ng-template>
